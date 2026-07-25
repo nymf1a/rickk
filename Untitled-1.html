@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Выбери свою игру</title>
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: url('bg.jpg'); /* Твоя картинка Brawl Stars */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            overflow: hidden; /* Чтобы экран не дёргался, когда кнопка летает */
+        }
+
+        .container {
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.65);
+            padding: 40px 60px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            max-width: 500px;
+        }
+
+        h1 {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Оформление для кнопки */
+        .btn-link {
+            background-color: #ff4757;
+            color: white;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-link:hover {
+            background-color: #ff6b81;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Выбери что подходит тебе</h1>
+        
+        <!-- Кнопка с ID, чтобы её видел JavaScript -->
+        <button id="run-btn" class="btn-link">Варианты под твои идеалы</button>
+    </div>
+
+    <!-- Тот самый JavaScript скрипт для магии -->
+    <script>
+        const btn = document.getElementById('run-btn');
+
+        function moveButton() {
+            // Разрешаем кнопке свободно летать по экрану
+            btn.style.position = 'absolute';
+            
+            // Считаем случайные координаты внутри окна браузера
+            const randomX = Math.floor(Math.random() * (window.innerWidth - btn.clientWidth));
+            const randomY = Math.floor(Math.random() * (window.innerHeight - btn.clientHeight));
+            
+            // Применяем новые координаты к кнопке
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+
+        // Запускаем функцию, когда мышка наводится на кнопку
+        btn.addEventListener('mouseenter', moveButton);
+        
+        // Если пользователь зашел с телефона (где нет курсора) и нажал — сработает это:
+        btn.addEventListener('click', () => {
+            alert('Почти поймал! Но от рикролла не уйти!');
+            window.open('https://youtube.com', '_blank');
+        });
+    </script>
+
+</body>
+</html>
